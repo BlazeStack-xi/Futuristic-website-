@@ -6,7 +6,7 @@ $("#yr").textContent=new Date().getFullYear();
 const cc={email:["mailto:"+CONFIG.email,CONFIG.email],phone:["tel:"+CONFIG.phone.replace(/\s/g,""),CONFIG.phone],wa:["https://wa.me/"+CONFIG.whatsapp,CONFIG.whatsapp]};
 $$("[data-c]").forEach(a=>{const v=cc[a.dataset.c];a.href=v[0];a.textContent=v[1]});
 // ---- hyperspace engine: scroll = flying forward through 3D space ----
-const rig=$("#rig"),view=$("#view"),panels=$$(".st"),N=panels.length,ids=panels.map(p=>p.id),hud=$("#hud"),dock=$("#dock"),dl=$$(".dock a");
+const rig=$("#rig"),view=$("#view"),panels=$$(".st"),N=panels.length,ids=panels.map(p=>p.id),hud=$("#hud"),hint=$("#hint"),dock=$("#dock"),dl=$$(".dock a");
 const SP=2200,P=1000,ZV=SP*3,zs=ids.map((_,i)=>i*SP),C=["255,90,31","139,92,246","56,189,248"];
 const cv=$("#fx"),g=cv.getContext("2d");let W,H,cx,cy,camZ=reduce?0:-1700,prev=camZ,near=-1,mx=0,my=0,tmx=0,tmy=0,moved=false;
 const STEP=()=>innerHeight*.9,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -35,6 +35,7 @@ p.style.visibility="visible";p.style.opacity=o;p.style.transform=`translate(-50%
 if(best!==near){near=best;panels.forEach((p,i)=>{const on=i===best;p.classList.toggle("on",on);p.classList.toggle("live",on);const b=$(".body",p);if(b)b.inert=!on});
 dl.forEach(a=>{const on=a.getAttribute("href")==="#"+ids[best];a.classList.toggle("on",on);if(on){a.setAttribute("aria-current","true");dock.scrollTo({left:a.offsetLeft-dock.clientWidth/2+a.offsetWidth/2,behavior:"auto"})}else a.removeAttribute("aria-current")});
 hud.textContent=`Sector ${String(best+1).padStart(2,"0")} / ${String(N).padStart(2,"0")} · ${panels[best].dataset.label}`;
+hint.classList.toggle("off",best!==0);
 if(moved)history.replaceState(null,"","#"+ids[best])}}
 function step(now){const t=now/1000,tgt=clamp(scrollY/Math.max(1,STEP()*(N-1)),0,1)*(N-1)*SP;prev=camZ;camZ+=(tgt-camZ)*(reduce?1:.07);
 mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;cx=W*(.5+mx*.08);cy=H*(.5+my*.08);view.style.perspectiveOrigin=`${50+mx*8}% ${50+my*8}%`;rig.style.transform=`rotateX(${-my*3}deg) rotateY(${mx*4}deg)`;
